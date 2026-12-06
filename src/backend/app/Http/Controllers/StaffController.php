@@ -97,6 +97,9 @@ class StaffController extends Controller
     {
         $show_response = $this->show($user);
         if($show_response->status() != 200){
+            if (!ControllerHelper::userEditsOwnProfileOrHasPermission($request, $user, [Constants::PERMISSIONS['REGISTER_STAFF']])) {
+                return response()->json(['message' => 'Forbidden'], 403);
+            }
             return $this->store($request, $user);;
         }
 
